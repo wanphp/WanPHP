@@ -26,7 +26,7 @@ class QrLoginAction extends Action
       if ($this->getLoginId()) {
         AuditLogContext::markActor(type: 'admin', id: $this->getLoginId());
         AuditLogContext::markChanged(resource: null, id: null, action: 'login');
-        $redirect = $_SESSION['redirect_uri'] ?: $this->httpHost() . $this->urlFor('app.dashboard');
+        $redirect = empty($_SESSION['redirect_uri']) ? $this->httpHost() . $this->urlFor('app.dashboard') : $_SESSION['redirect_uri'];
         return $this->respondWithData(['redirect' => $redirect]);
       } else if (isset($_SESSION['login_openid']) && is_numeric($_SESSION['login_openid'])) {
         // 没有网页授权获取用户基本信息，通过公众号被动回复连接授权登录
@@ -42,7 +42,7 @@ class QrLoginAction extends Action
           $_SESSION['groupId'] = $admin['groupId'];
           $_SESSION['user_openid'] = $openid;
           $this->admin->updateEntityToArray(['lastLoginTime' => time(), 'lastLoginIp' => $this->getIP()], ['id' => $admin['id']]);
-          $redirect = $_SESSION['redirect_uri'] ?: $this->httpHost() . $this->urlFor('app.dashboard');
+          $redirect = empty($_SESSION['redirect_uri']) ? $this->httpHost() . $this->urlFor('app.dashboard') : $_SESSION['redirect_uri'];
           return $this->respondWithData(['redirect' => $redirect]);
         } else {
           return $this->respondWithData(['reload' => true, 'message' => '帐号已被锁定，无法登录！！'], 400);
@@ -68,7 +68,7 @@ class QrLoginAction extends Action
             if ($state == 'weixin') {
               AuditLogContext::markActor(type: 'admin', id: $this->getLoginId());
               AuditLogContext::markChanged(resource: null, id: null, action: 'login');
-              $backUrl = $_SESSION['redirect_uri'] ?? $this->httpHost() . $this->urlFor('app.dashboard');
+              $backUrl = empty($_SESSION['redirect_uri']) ? $this->httpHost() . $this->urlFor('app.dashboard') : $_SESSION['redirect_uri'];
               return $this->response->withHeader('Location', $backUrl)->withStatus(302);
             } else {
               return $this->respondWxMsg('success', '登录成功', '您已成功授权，详情查看PC端扫码页面！');
