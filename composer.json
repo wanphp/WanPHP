@@ -16,6 +16,7 @@
     "monolog/monolog": "^3.12",
     "wanphp/core": "^v2.0.0",
     "matomo/device-detector": "^6.5",
+    "phpoffice/phpspreadsheet": "^5.2",
     "ext-pdo": "*",
     "ext-redis": "*",
     "ext-dom": "*",

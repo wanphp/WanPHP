@@ -116,7 +116,7 @@ class LogsAction extends Action
       if ($log['actor_type'] == 'user' && !empty($log['actor_id'])) {
         $log['actor_type'] = '客户端：' . $log['client_id'];
         $user = $this->user->getUser($log['actor_id']);
-        $log['user'] = $user['name'] ?? $user['nickname'] ?? $user['tel'] ?? $user['openid'];
+        $log['user'] = $user['name'] ?? $user['nickname'] ?? $user['tel'] ?? $log['actor_id'];
       } elseif ($log['actor_type'] == 'admin' && !empty($log['actor_id'])) {
         $log['actor_type'] = '后台用户';
         $log['user'] = $this->admin->getColumn('name', ['id' => $log['actor_id']]);
